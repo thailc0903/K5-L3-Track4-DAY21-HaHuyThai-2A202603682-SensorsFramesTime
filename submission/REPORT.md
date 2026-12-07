@@ -19,14 +19,14 @@ Lấy số từ `results/cp1_sensors.json`:
 
 | Luồng | Tần số đo được (Hz) | Khoảng mất mẫu (thời điểm, độ dài) | Độ cũ p95 của mẫu khi có ảnh (ms) |
 |---|---|---|---|
-| camera | _(điền)_ | _(điền)_ | — |
-| LiDAR | _(điền)_ | _(điền)_ | _(điền)_ |
-| odom | _(điền)_ | _(điền)_ | _(điền)_ |
-| GNSS | _(điền)_ | _(điền)_ | _(điền)_ |
+| camera | 29,988 | (3,240362 s; 0,066368 s), (12,307253 s; 0,066145 s) | — |
+| LiDAR | 10,000 | Không có | 76,493 |
+| odom | 100,000 | Không có | 9,827 |
+| GNSS | 10,000 | (11,95 s; 3,10 s) | 2051,914 |
 
-Sai số vị trí sau 30 s mất GNSS (m): IMU _(điền)_, encoder _(điền)_, giữ mẫu GNSS cuối _(điền)_.
+Sai số vị trí sau 30 s mất GNSS (m): IMU 24,953, encoder 0,439, giữ mẫu GNSS cuối 45,000.
 
-Vì sao sai số vị trí của IMU tăng theo t²: _(điền)_
+Vì sao sai số vị trí của IMU tăng theo t²: Bias gia tốc b tích phân thành sai số vận tốc b·t, rồi thành sai số vị trí ½b·t²; thời gian gấp đôi thì sai số do bias gấp bốn.
 
 ## 3. Bảng chẩn đoán (CP4, CP5)
 
