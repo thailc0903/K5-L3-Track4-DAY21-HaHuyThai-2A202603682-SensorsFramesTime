@@ -49,8 +49,8 @@ Hình dẫn chứng: `results/fig_cp4_du_vs_Z.png`, `results/fig_cp5_cost.png`.
 | Lỗi | Triệu chứng (thông báo của test trước khi sửa) | Nguyên nhân | Cách sửa |
 |---|---|---|---|
 | B1 `camera.normalize` | `test_normalize_b1`: nhận [0,45; −0,30], mong đợi [0,10; 0,05]. | Lấy nhầm cx và cy trong K. | Dùng cx = K[0, 2], cy = K[1, 2]. Ảnh vuông có cx = cy sẽ che lỗi này. |
-| B2 `frames.chain` | _(điền)_ | _(điền)_ | _(điền)_ |
-| B3 `frames.R_B_from_C` | _(điền)_ | _(điền)_ | _(điền)_ |
+| B2 `frames.chain` | `test_chain_order_b2` sai; ví dụ LiDAR → camera nhận [1; 1,2; 6,6], mong đợi [1; 0,3; 5,7]. | Nhân ma trận ngược thứ tự, thành B @ A thay vì A @ B. | Đổi thành `out = out @ np.asarray(T, float)`. |
+| B3 `frames.R_B_from_C` | `test_R_B_from_C_slide29_b3`: nhận [10; 1; −0,5], mong đợi [10; −1; −0,5]. | Sai dấu hệ số đổi x_C sang y_B. | Đổi phần tử hàng 2, cột 1 thành −1 để y_B = −x_C. |
 | B4 `timing.camera_time` | _(điền)_ | _(điền)_ | _(điền)_ |
 
 ## 6. Đối chiếu dự đoán
