@@ -32,14 +32,14 @@ Vì sao sai số vị trí của IMU tăng theo t²: Bias gia tốc b tích phâ
 
 | Triệu chứng | Nguyên nhân | Phép thử để phân biệt | Số đo trên log của bạn | Cách sửa | Sửa ở đâu |
 |---|---|---|---|---|---|
-| Đứng yên: lệch _(điền)_ px | _(điền)_ | _(điền)_ | θ = _(điền)_°, d = _(điền)_ cm; RMS tái chiếu trước/sau khi sửa: _(điền)_ px | _(điền)_ | _(điền)_ |
+| Đứng yên: lệch 10,790–13,862 px theo u | Sai góc yaw và dịch ngang giữa hai cảm biến. | So du theo 1/Z ở S0: cọc gần Z = 5,680 m lệch 10,790 px; cọc xa Z = 34,699 m lệch 13,859 px. Fit có cả hằng số và thành phần 1/Z (hình fig_cp4_du_vs_Z.png). | θ = 1,0423°, d = −3,5665 cm; RMS tái chiếu trước/sau khi sửa: 13,0264 / 0,0549 px | Quét lưới tinh chỉnh yaw và dịch ngang; giữ nguyên T_B_C. | T_B_L trong results/calib_corrected.json. |
 | Khi chạy: lệch _(điền)_ m | _(điền)_ | _(điền)_ | τ = _(điền)_ ms; độ dịch ở S1/S2 = _(điền)_ | _(điền)_ | _(điền)_ |
 
 Hình dẫn chứng: `results/fig_cp4_du_vs_Z.png`, `results/fig_cp5_cost.png`.
 
 ## 4. Đo được và không đo được
 
-1. Vì sao từ dữ liệu này chỉ xác định được ᶜT_L, mà không tách được lỗi của ᴮT_L với lỗi của ᴮT_C? _(điền)_
+1. Vì sao từ dữ liệu này chỉ xác định được ᶜT_L, mà không tách được lỗi của ᴮT_L với lỗi của ᴮT_C? Phép chiếu chỉ phụ thuộc ᶜT_L = (ᴮT_C)⁻¹·ᴮT_L; nhiều cặp extrinsics cho cùng phép biến đổi tương đối. Vì vậy lab giữ ᴮT_C và chỉ sửa ᴮT_L.
 2. Vì sao đường cost theo τ phẳng ở S0, đáy thoải ở S2 và đáy nhọn ở S3? Dẫn đường `curves.S0`–`curves.S3` trong `results/cp5_time.json` và hình cost. _(điền)_
 3. Nếu chỉ có log đứng yên thì tìm được gì, không tìm được gì? Muốn hiệu chuẩn lại sau va chạm thì log cần có những đoạn chuyển động nào? _(điền)_
 4. Trong `results/cp5_time.json`, τ theo calib ban đầu (`tau_initial_calib_ms`) là _(điền)_ ms. Chênh lệch ban đầu trừ đã sửa (`tau_delta_initial_minus_corrected_ms`) là _(điền)_ ms. Giải thích kết quả: _(điền)_
