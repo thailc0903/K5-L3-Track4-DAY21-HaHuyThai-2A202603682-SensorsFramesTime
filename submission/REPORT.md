@@ -48,7 +48,7 @@ Hình dẫn chứng: `results/fig_cp4_du_vs_Z.png`, `results/fig_cp5_cost.png`.
 
 | Lỗi | Triệu chứng (thông báo của test trước khi sửa) | Nguyên nhân | Cách sửa |
 |---|---|---|---|
-| B1 `camera.normalize` | _(điền)_ | _(điền)_ | _(điền)_ |
+| B1 `camera.normalize` | `test_normalize_b1`: nhận [0,45; −0,30], mong đợi [0,10; 0,05]. | Lấy nhầm cx và cy trong K. | Dùng cx = K[0, 2], cy = K[1, 2]. Ảnh vuông có cx = cy sẽ che lỗi này. |
 | B2 `frames.chain` | _(điền)_ | _(điền)_ | _(điền)_ |
 | B3 `frames.R_B_from_C` | _(điền)_ | _(điền)_ | _(điền)_ |
 | B4 `timing.camera_time` | _(điền)_ | _(điền)_ | _(điền)_ |
